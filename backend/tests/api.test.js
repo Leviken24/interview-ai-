@@ -1,3 +1,5 @@
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-only-secret';
+
 const request = require('supertest');
 const mongoose = require('mongoose');
 const app = require('../src/app');
