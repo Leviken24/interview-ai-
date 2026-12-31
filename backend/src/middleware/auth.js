@@ -1,7 +1,11 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'interview_ai_super_secret_jwt_key_2026';
+const { JWT_SECRET } = process.env;
+
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set. Copy .env.example to backend/.env and fill it in.');
+}
 
 const authMiddleware = async (req, res, next) => {
   try {

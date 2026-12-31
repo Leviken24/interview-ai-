@@ -134,7 +134,8 @@ AI_MODEL=gpt-4o-mini
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/interview_ai
-JWT_SECRET=super_secret_interview_ai_jwt_production_key_2026
+# Generate with: node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+JWT_SECRET=
 AI_SERVICE_URL=http://127.0.0.1:8000
 NODE_ENV=development
 ```
@@ -186,7 +187,7 @@ npm run dev
 
 ## 🐳 Docker Deployment
 
-The entire stack is containerized and deployable with one command:
+First copy `.env.example` to `.env` next to `docker-compose.yml` and set `JWT_SECRET`. Then start the entire stack with one command:
 
 ```bash
 cd interview-ai
